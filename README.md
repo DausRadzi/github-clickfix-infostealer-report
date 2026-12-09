@@ -1,0 +1,1 @@
+# github-clickfix-infostealer-report
