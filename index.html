@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake GitHub repos, real infostealers: Open Source Threat Hunting Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf0f3;--panel:#fff;--ink:#172033;--mute:#5b6578;--line:#cbd2dc;--hot:#c8384f;--cool:#1f7a8c}
+@media (prefers-color-scheme:dark){:root{--bg:#121826;--panel:#1b2335;--ink:#e8ecf3;--mute:#9aa6bb;--line:#2d3850;--hot:#ef6b80;--cool:#4fb3c6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.15;margin:0}
+main{max-width:980px;margin:0 auto;padding:0 20px 60px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;max-width:16ch}
+.meta{color:var(--mute);margin-top:12px}
+.tlp{display:inline-block;border:1px solid var(--line);padding:1px 10px;border-radius:99px;margin-right:8px;font-weight:600}
+#dots{width:100%;display:block;margin-top:24px}
+.cap{color:var(--mute);font-size:.9rem;margin-top:6px}
+section{margin-top:48px}
+h2{font-size:1.7rem;margin-bottom:14px}
+p{max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.box{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:6px}
+.box h3{font-size:1.05rem;margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{margin:0 0 14px;position:relative}
+.tl li::before{content:"";position:absolute;left:-24px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.tl b{display:block}.tl small{color:var(--mute)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.chain div{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--cool);padding:10px 12px;border-radius:6px;position:relative}
+.chain div:nth-child(n+3){border-top-color:var(--hot)}
+.chain b{font-family:"Bricolage Grotesque",serif;display:block}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;word-break:break-all}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.tag{padding:1px 8px;border-radius:99px;font-size:.8rem;border:1px solid var(--line)}
+.High{color:var(--cool)}.Low{color:var(--hot)}
+.todo{border-left:4px solid var(--hot);padding:6px 14px;background:var(--panel)}
+ul.plain{max-width:70ch;padding-left:20px}
+footer{margin-top:60px;color:var(--mute);font-size:.9rem}
+a{color:var(--cool)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Fake GitHub repos, real infostealers</h1>
+  <p class="meta"><span class="tlp">TLP:CLEAR</span>Open source threat hunting report, draft v0.1, December 2026. All data comes from public sources.</p>
+  <canvas id="dots" aria-label="3,500 squares, one per repository in the Mops Stealer campaign, grouped in tens per account"></canvas>
+  <p class="cap">Each square is one of the 3,500 repositories Socket reported. Alternating colors group them by account (about 10 per account, 350+ accounts).</p>
+</header>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <p class="todo">Write this last: what the campaign is, who is at risk (anyone downloading Windows software from GitHub search results), and severity. Keep it to half a page.</p>
+</section>
+
+<section id="timeline">
+  <h2>Timeline</h2>
+  <ul class="tl" id="tl"></ul>
+</section>
+
+<section id="stats">
+  <h2>Scale and indicators</h2>
+  <div class="grid">
+    <div class="box"><h3>GitHub repositories by report</h3><canvas id="cScale"></canvas>
+      <p class="cap">Reports may cover overlapping or separate campaigns, so the bars are not added together.</p></div>
+    <div class="box"><h3>IOC types collected</h3><canvas id="cIoc"></canvas></div>
+  </div>
+</section>
+
+<section id="chain-s">
+  <h2>Infection chain</h2>
+  <div class="chain" id="chain"></div>
+</section>
+
+<section id="attack">
+  <h2>MITRE ATT&amp;CK mapping</h2>
+  <div class="grid">
+    <div class="box"><h3>Techniques per tactic</h3><canvas id="cTac"></canvas></div>
+    <div class="box"><h3>Confidence in the mapping</h3><canvas id="cVer"></canvas></div>
+  </div>
+  <div class="wrap" style="margin-top:20px"><table id="tAtt"></table></div>
+</section>
+
+<section id="iocs">
+  <h2>Indicators of compromise</h2>
+  <p>Values are defanged. Rows marked TODO are placeholders to fill in after validating against a second source.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter indicators" aria-label="Filter indicators">
+    <select id="ty" aria-label="Filter by type"><option value="">All types</option></select>
+    <button id="csv" type="button">Download CSV</button>
+  </div>
+  <div class="wrap"><table id="tIoc"></table></div>
+</section>
+
+<section id="detect">
+  <h2>Detection and hunting</h2>
+  <p class="todo">Add Sigma, YARA and SPL/KQL queries to the <code>detections/</code> folder and link them here. A good first hunt: a browser or Explorer process spawning <code>powershell.exe</code> with a download cradle.</p>
+</section>
+
+<section id="mitigate">
+  <h2>Mitigation recommendations (draft)</h2>
+  <div class="grid">
+    <div class="box"><h3>Prevent</h3><ul class="plain"><li>Download software only from the vendor's own site.</li><li>Treat repos with many stars but no forks or watchers as suspicious.</li><li>Restrict PowerShell for standard users and log script blocks.</li><li>Train staff never to paste commands from a web page.</li></ul></div>
+    <div class="box"><h3>Detect</h3><ul class="plain"><li>Alert on browsers spawning PowerShell.</li><li>Alert on non-browser processes reading browser credential stores.</li><li>Monitor egress to the listed domains.</li></ul></div>
+    <div class="box"><h3>Respond</h3><ul class="plain"><li>If the command was run, treat the device as compromised and run a full scan.</li><li>Reset passwords from a clean device and revoke active sessions.</li><li>Report malicious repositories to GitHub.</li></ul></div>
+  </div>
+</section>
+
+<section id="gaps">
+  <h2>Analyst assessment and gaps</h2>
+  <ul class="plain">
+    <li>The reports are days old, so infrastructure may already be taken down.</li>
+    <li>It is not confirmed that the "Nox" panel payload is the same family as Mops Stealer or the earlier NOX/BOMBAY Stealer.</li>
+    <li>Sample-level behavior (hashes, C2 protocol, persistence) still needs sandbox validation.</li>
+    <li>The ATT&amp;CK rows marked unverified come from reasoning about the family, not from direct evidence.</li>
+  </ul>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <ul class="plain">
+    <li>Dark Reading, "GitHub infostealer campaign faked legitimacy for months": <a href="https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months">link</a>, accessed 2026-12-09</li>
+    <li>BleepingComputer, "Hackers flood GitHub with fake Windows apps in ClickFix attacks": <a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/">link</a>, accessed 2026-12-09</li>
+    <li>Techzine, "Hackers are abusing GitHub to spread info-stealers": <a href="https://www.techzine.eu/news/security/146384/hackers-are-abusing-github-to-spread-info-stealers/">link</a>, accessed 2026-12-09</li>
+    <li>Aviatrix, summary of the JFrog Hugging Face and GitHub campaign: <a href="https://aviatrix.ai/threat-research-center/hugging-face-kills-3500-pages-fake-game-cheats/">link</a>, accessed 2026-12-09</li>
+    <li>TechNewsReel, "Mops Stealer used 3,500 GitHub repos to fake project legitimacy": <a href="https://technewsreel.com/cybersecurity/mops-stealer-used-3-500-github-repos-to-fake-project-legitimacy">link</a>, accessed 2026-12-09</li>
+    <li class="todo">Replace secondary coverage with the primary Socket, JFrog and Upstar write-ups as you find them.</li>
+  </ul>
+</section>
+<footer>Analyst: your name here. Passive, open source research only. No samples are distributed.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function dots() {
+  const c = document.getElementById('dots'), x = c.getContext('2d');
+  const cols = 70, rows = 50, w = c.parentElement.clientWidth, s = w / cols;
+  const d = window.devicePixelRatio || 1;
+  c.width = w * d; c.height = s * rows * d; c.style.height = s * rows + 'px'; x.scale(d, d);
+  const a = css('--hot'), b = css('--cool'), total = cols * rows;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let n = still ? total : 0;
+  (function draw() {
+    const step = still ? total : 70;
+    for (let i = n; i < Math.min(n + step, total); i++) {
+      x.fillStyle = Math.floor(i / 10) % 2 ? a : b;
+      x.fillRect((i % cols) * s + 1, Math.floor(i / cols) * s + 1, s - 2, s - 2);
+    }
+    n += step; if (n < total) requestAnimationFrame(draw);
+  })();
+}
+
+function bar(id, labels, data, horizontal) {
+  new Chart(document.getElementById(id), { type: 'bar',
+    data: { labels, datasets: [{ data, backgroundColor: css('--cool') }] },
+    options: { indexAxis: horizontal ? 'y' : 'x', plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: css('--mute') } }, y: { ticks: { color: css('--mute'), precision: 0 }, beginAtZero: true } } } });
+}
+function donut(id, labels, data) {
+  new Chart(document.getElementById(id), { type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: [css('--cool'), css('--hot'), '#e0a458', '#7a6c9c', '#8aa29e', '#9aa6bb'], borderWidth: 0 }] },
+    options: { plugins: { legend: { position: 'bottom', labels: { color: css('--mute') } } } } });
+}
+const count = (arr, f) => arr.reduce((m, o) => (m[f(o)] = (m[f(o)] || 0) + 1, m), {});
+
+(async () => {
+  try {
+    const [camp, iocs, att] = await Promise.all([j('data/campaign.json'), j('data/iocs.json'), j('data/attack.json')]);
+    dots();
+    document.getElementById('tl').innerHTML = camp.timeline.map(e => `<li><b>${esc(e.date)}</b>${esc(e.event)}<br><small>${esc(e.source)}</small></li>`).join('');
+    document.getElementById('chain').innerHTML = camp.chain.map(c => `<div><b>${esc(c.step)}</b>${esc(c.text)}</div>`).join('');
+    bar('cScale', camp.scale.map(s => s.report), camp.scale.map(s => s.github_repos), true);
+    const t = count(iocs, o => o.type); donut('cIoc', Object.keys(t), Object.values(t));
+    const tc = count(att, o => o.tactic); bar('cTac', Object.keys(tc), Object.values(tc), true);
+    const v = count(att, o => o.verified ? 'Evidence in sources' : 'Inferred, needs validation'); donut('cVer', Object.keys(v), Object.values(v));
+    document.getElementById('tAtt').innerHTML = '<tr><th>Tactic</th><th>Technique</th><th>Evidence</th><th>Status</th></tr>' +
+      att.map(a => `<tr><td>${esc(a.tactic)}</td><td><code>${esc(a.id)}</code> ${esc(a.name)}</td><td>${esc(a.evidence)}</td><td>${a.verified ? 'Sourced' : 'Inferred'}</td></tr>`).join('');
+    const sel = document.getElementById('ty');
+    Object.keys(t).forEach(k => sel.add(new Option(k, k)));
+    const q = document.getElementById('q'), tb = document.getElementById('tIoc');
+    const show = () => {
+      const f = iocs.filter(o => (!sel.value || o.type === sel.value) && JSON.stringify(o).toLowerCase().includes(q.value.toLowerCase()));
+      tb.innerHTML = '<tr><th>Type</th><th>Value</th><th>Confidence</th><th>Source</th><th>First seen</th><th>Note</th></tr>' +
+        (f.length ? f.map(o => `<tr><td>${esc(o.type)}</td><td><code>${esc(o.value)}</code></td><td class="${esc(o.confidence)}">${esc(o.confidence)}</td><td>${esc(o.source)}</td><td>${esc(o.first_seen)}</td><td>${esc(o.note)}</td></tr>`).join('') : '<tr><td colspan="6">No indicators match this filter. Clear the search box or pick All types.</td></tr>');
+    };
+    q.oninput = sel.onchange = show; show();
+    document.getElementById('csv').onclick = () => {
+      const k = ['type', 'value', 'confidence', 'source', 'first_seen', 'note'];
+      const csv = [k.join(',')].concat(iocs.map(o => k.map(c => '"' + String(o[c]).replace(/"/g, '""') + '"').join(','))).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'iocs.csv'; a.click();
+    };
+  } catch (e) {
+    document.querySelector('header').insertAdjacentHTML('beforeend', '<p class="todo">Could not load the data files. Open this page through a web server (for example <code>python -m http.server</code>) rather than as a local file.</p>');
+  }
+})();
+</script>
+</body>
+</html>
