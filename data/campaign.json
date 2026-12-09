@@ -1,0 +1,23 @@
+{
+  "scale": [
+    {"report": "Socket (Mops Stealer)", "github_repos": 3500, "note": "350+ accounts"},
+    {"report": "JFrog (fake game cheats)", "github_repos": 1550, "note": "plus 3,500+ Hugging Face pages"},
+    {"report": "Upstar / BleepingComputer (ClickFix)", "github_repos": 215, "note": "213 removed + 2 reported; total inferred"}
+  ],
+  "timeline": [
+    {"date": "2026-06 to 2026-09", "event": "Accounts registered in batches and left idle", "source": "Socket via TechNewsReel"},
+    {"date": "2026-11-24 / 25", "event": "Bulk of the 3,500 repositories created, mutual forks and stars added", "source": "Socket via TechNewsReel"},
+    {"date": "2026-11-27 / 28", "event": "270 more GitHub accounts created in two waves", "source": "Techzine"},
+    {"date": "2026-12-01", "event": "GitHub confirms abuse on the repositories reported by the Upstar researcher", "source": "Techzine"},
+    {"date": "2026-12-03", "event": "JFrog-related Hugging Face and GitHub campaign write-up published", "source": "Aviatrix summary"},
+    {"date": "2026-12-07", "event": "BleepingComputer publishes ClickFix analysis", "source": "BleepingComputer"},
+    {"date": "2026-12-08", "event": "Socket research on Mops Stealer covered by Dark Reading", "source": "Dark Reading"}
+  ],
+  "chain": [
+    {"step": "Lure", "text": "Fake repo imitating a popular Windows app, stars inflated"},
+    {"step": "Redirect", "text": "Download button sends victim to a github.io page"},
+    {"step": "ClickFix", "text": "Page tells the victim to paste a PowerShell command"},
+    {"step": "Payload", "text": "Script from file-installer[.]cc fetches an executable"},
+    {"step": "C2", "text": "Stealer reports to a panel named Nox"}
+  ]
+}

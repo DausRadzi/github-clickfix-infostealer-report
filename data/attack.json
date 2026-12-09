@@ -1,0 +1,11 @@
+[
+  {"tactic": "Resource Development", "id": "T1583.006", "name": "Acquire Infrastructure: Web Services", "evidence": "GitHub repos and github.io pages used as lures", "verified": true},
+  {"tactic": "Resource Development", "id": "T1608.001", "name": "Stage Capabilities: Upload Malware", "evidence": "Payload staged on attacker-controlled hosting", "verified": false},
+  {"tactic": "Execution", "id": "T1204.004", "name": "User Execution: Malicious Copy and Paste", "evidence": "ClickFix prompts the victim to run a command", "verified": true},
+  {"tactic": "Execution", "id": "T1059.001", "name": "Command and Scripting Interpreter: PowerShell", "evidence": "PowerShell downloads and runs a script", "verified": true},
+  {"tactic": "Credential Access", "id": "T1555.003", "name": "Credentials from Web Browsers", "evidence": "Mops Stealer targets browser login data", "verified": true},
+  {"tactic": "Credential Access", "id": "T1539", "name": "Steal Web Session Cookie", "evidence": "Session tokens named as a target; confirm per sample", "verified": false},
+  {"tactic": "Collection", "id": "T1005", "name": "Data from Local System", "evidence": "Wallets, game and developer accounts targeted", "verified": false},
+  {"tactic": "Command and Control", "id": "T1071.001", "name": "Application Layer Protocol: Web Protocols", "evidence": "Stealer talks to a C2 panel; protocol to confirm in sandbox", "verified": false},
+  {"tactic": "Exfiltration", "id": "T1041", "name": "Exfiltration Over C2 Channel", "evidence": "Stolen data returned to the C2 panel", "verified": false}
+]
