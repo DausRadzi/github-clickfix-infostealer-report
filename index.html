@@ -3,212 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fake GitHub repos, real infostealers: Open Source Threat Hunting Report</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Fake GitHub Apps That Steal Passwords: Threat Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#edf0f3;--panel:#fff;--ink:#172033;--mute:#5b6578;--line:#cbd2dc;--hot:#c8384f;--cool:#1f7a8c}
-@media (prefers-color-scheme:dark){:root{--bg:#121826;--panel:#1b2335;--ink:#e8ecf3;--mute:#9aa6bb;--line:#2d3850;--hot:#ef6b80;--cool:#4fb3c6}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.15;margin:0}
-main{max-width:980px;margin:0 auto;padding:0 20px 60px}
-header{padding:48px 0 24px}
-h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;max-width:16ch}
-.meta{color:var(--mute);margin-top:12px}
-.tlp{display:inline-block;border:1px solid var(--line);padding:1px 10px;border-radius:99px;margin-right:8px;font-weight:600}
-#dots{width:100%;display:block;margin-top:24px}
-.cap{color:var(--mute);font-size:.9rem;margin-top:6px}
-section{margin-top:48px}
-h2{font-size:1.7rem;margin-bottom:14px}
-p{max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.box{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:6px}
-.box h3{font-size:1.05rem;margin-bottom:10px}
-.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
-.tl li{margin:0 0 14px;position:relative}
-.tl li::before{content:"";position:absolute;left:-24px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+:root{--bg:#f1f5f9;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--blue:#0284c7;--navy:#1e3a5f;--red:#e11d48;--green:#16a34a;--amber:#d97706}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Blinker,system-ui,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:var(--card);padding:22px 18px;box-shadow:0 0 20px rgba(0,0,0,.08);overflow:auto;z-index:5}
+.brand{font-weight:700;font-size:1.15rem;line-height:1.25;margin-bottom:6px}
+.tlp{font-size:.8rem;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:14px}
+aside a{display:block;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600}
+aside a:hover{background:var(--bg);color:var(--blue)}
+.wrap{margin-left:250px}
+.top{background:var(--blue);padding:36px 32px 90px;color:#fff}
+.top h1{margin:0 0 6px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;line-height:1.15;max-width:22ch}
+.top p{margin:0;max-width:60ch;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
+.stat{background:var(--card);color:var(--ink);border-radius:10px;padding:16px 18px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.stat small{color:var(--mute);font-weight:600}.stat b{display:block;font-size:2rem;line-height:1.2}
+.stat span{color:var(--mute);font-size:.9rem}
+main{padding:0 32px 60px;margin-top:-56px}
+.card{background:var(--card);border-radius:10px;padding:22px 24px;box-shadow:0 2px 10px rgba(15,23,42,.08);margin-bottom:24px;scroll-margin-top:16px}
+.card.dark{background:var(--navy);color:#fff}
+h2{margin:0 0 4px;font-size:1.4rem}.sub{color:var(--mute);margin:0 0 16px}.dark .sub{color:#b6c6dc}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+p{max-width:68ch;margin:0 0 12px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gloss div{background:var(--bg);border-radius:8px;padding:12px 14px}.gloss b{color:var(--blue)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.steps li:nth-child(n+3) i{background:var(--red)}
+.tl{list-style:none;margin:0;padding:0 0 0 20px;border-left:3px solid var(--line)}
+.tl li{position:relative;margin-bottom:14px}.tl li::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
 .tl b{display:block}.tl small{color:var(--mute)}
-.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
-.chain div{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--cool);padding:10px 12px;border-radius:6px;position:relative}
-.chain div:nth-child(n+3){border-top-color:var(--hot)}
-.chain b{font-family:"Bricolage Grotesque",serif;display:block}
-table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.92rem}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--mute)}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;word-break:break-all}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{text-align:left;color:var(--mute);background:var(--bg);padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;word-break:break-all;background:var(--bg);padding:1px 5px;border-radius:4px}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.p-h{background:#dcfce7;color:var(--green)}.p-m{background:#fef3c7;color:var(--amber)}.p-l{background:#ffe4e6;color:var(--red)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
-.tag{padding:1px 8px;border-radius:99px;font-size:.8rem;border:1px solid var(--line)}
-.High{color:var(--cool)}.Low{color:var(--hot)}
-.todo{border-left:4px solid var(--hot);padding:6px 14px;background:var(--panel)}
-ul.plain{max-width:70ch;padding-left:20px}
-footer{margin-top:60px;color:var(--mute);font-size:.9rem}
-a{color:var(--cool)}
+input,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+button{background:var(--blue);color:#fff;border-color:var(--blue);cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.safe{border-top:4px solid var(--green)}.safe.r{border-top-color:var(--red)}.safe.b{border-top-color:var(--blue)}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.note{background:#fff7ed;border-left:4px solid var(--amber);padding:10px 14px;border-radius:4px}
+a{color:var(--blue)}footer{color:var(--mute);font-size:.9rem;padding:0 4px}
+@media(max-width:860px){aside{position:static;width:auto;display:flex;gap:6px;overflow-x:auto;padding:12px;align-items:center;white-space:nowrap}
+.brand,.tlp{display:none}.wrap{margin-left:0}.top{padding:24px 18px 80px}main{padding:0 14px 40px}}
 </style>
 </head>
 <body>
+<aside>
+  <div class="brand">Fake GitHub Apps Report</div>
+  <div class="tlp">TLP:CLEAR · public information only</div>
+  <a href="#simple">In simple words</a><a href="#how">How the trick works</a><a href="#timeline">What happened when</a>
+  <a href="#numbers">The numbers</a><a href="#signs">Bad sites and files</a><a href="#tech">What the attacker does</a>
+  <a href="#safe">How to stay safe</a><a href="#unknown">What we don't know</a><a href="#sources">Sources</a>
+</aside>
+<div class="wrap">
+<div class="top">
+  <h1>Fake GitHub apps that steal your passwords</h1>
+  <p>Criminals filled GitHub with thousands of fake software projects. Anyone who downloads one can lose saved passwords, logins and crypto wallets. This is a plain-language report on what happened and how to stay safe.</p>
+  <div class="stats">
+    <div class="stat"><small>Fake projects found</small><b>3,500+</b><span>in one campaign (Socket)</span></div>
+    <div class="stat"><small>Fake accounts behind them</small><b>350+</b><span>many sat idle for months</span></div>
+    <div class="stat"><small>Fake "stars" added</small><b>340,000</b><span>in a related campaign (JFrog)</span></div>
+    <div class="stat"><small>Steps to get infected</small><b>5</b><span>only one needs your help</span></div>
+  </div>
+</div>
 <main>
-<header>
-  <h1>Fake GitHub repos, real infostealers</h1>
-  <p class="meta"><span class="tlp">TLP:CLEAR</span>Open source threat hunting report, draft v0.1, December 2026. All data comes from public sources.</p>
-  <canvas id="dots" aria-label="3,500 squares, one per repository in the Mops Stealer campaign, grouped in tens per account"></canvas>
-  <p class="cap">Each square is one of the 3,500 repositories Socket reported. Alternating colors group them by account (about 10 per account, 350+ accounts).</p>
-</header>
 
-<section id="summary">
-  <h2>Executive summary</h2>
-  <p class="todo">Write this last: what the campaign is, who is at risk (anyone downloading Windows software from GitHub search results), and severity. Keep it to half a page.</p>
+<section class="card" id="simple">
+  <h2>In simple words</h2>
+  <p class="sub">What is going on, without the jargon.</p>
+  <p>GitHub is a website where programmers share software. Attackers created thousands of fake projects there that pretend to be popular free Windows programs. They gave the projects fake "stars" (likes) so they look trusted.</p>
+  <p>When you click download, you are sent to a page that asks you to copy and paste a command to "finish installing". That command secretly installs a program that steals saved passwords, browser logins and wallet data. It is called an <b>infostealer</b>.</p>
+  <div class="gloss">
+    <div><b>Infostealer</b><br>A program that quietly copies your passwords and logins and sends them to a criminal.</div>
+    <div><b>ClickFix</b><br>A trick where a page tells <i>you</i> to paste a command, so you run the attack yourself.</div>
+    <div><b>IOC</b><br>"Indicator of compromise": a clue such as a bad website, file or server that shows an attack.</div>
+    <div><b>C2 / control panel</b><br>The attacker's website where stolen data is sent.</div>
+  </div>
 </section>
 
-<section id="timeline">
-  <h2>Timeline</h2>
+<section class="card" id="how">
+  <h2>How the trick works</h2>
+  <p class="sub">Five steps, from fake project to stolen data.</p>
+  <ol class="steps" id="chain"></ol>
+</section>
+
+<section class="card" id="timeline">
+  <h2>What happened when</h2>
+  <p class="sub">Key dates from public reports.</p>
   <ul class="tl" id="tl"></ul>
 </section>
 
-<section id="stats">
-  <h2>Scale and indicators</h2>
-  <div class="grid">
-    <div class="box"><h3>GitHub repositories by report</h3><canvas id="cScale"></canvas>
-      <p class="cap">Reports may cover overlapping or separate campaigns, so the bars are not added together.</p></div>
-    <div class="box"><h3>IOC types collected</h3><canvas id="cIoc"></canvas></div>
-  </div>
+<section class="cols" id="numbers">
+  <div class="card dark"><h2>How big is it?</h2><p class="sub">Fake GitHub projects counted by each report. The reports may cover different campaigns, so don't add the bars together.</p><canvas id="cScale"></canvas></div>
+  <div class="card"><h2>Types of clues we collected</h2><p class="sub">Bad websites, file clues and more.</p><canvas id="cIoc"></canvas></div>
 </section>
 
-<section id="chain-s">
-  <h2>Infection chain</h2>
-  <div class="chain" id="chain"></div>
+<section class="card" id="signs">
+  <h2>Bad sites and files to watch for</h2>
+  <p class="sub">Dots in addresses are written as [.] on purpose so nobody clicks them by accident. Rows marked "TODO" are still to be filled in.</p>
+  <div class="tools"><input id="q" type="search" placeholder="Search this list" aria-label="Search this list"><button id="csv" type="button">Download as spreadsheet (CSV)</button></div>
+  <div class="tbl"><table id="tIoc"></table></div>
 </section>
 
-<section id="attack">
-  <h2>MITRE ATT&amp;CK mapping</h2>
-  <div class="grid">
-    <div class="box"><h3>Techniques per tactic</h3><canvas id="cTac"></canvas></div>
-    <div class="box"><h3>Confidence in the mapping</h3><canvas id="cVer"></canvas></div>
-  </div>
-  <div class="wrap" style="margin-top:20px"><table id="tAtt"></table></div>
+<section class="cols" id="tech">
+  <div class="card"><h2>What the attacker does</h2><p class="sub">Matched to MITRE ATT&amp;CK, the industry's standard list of attacker behavior.</p><canvas id="cTac"></canvas></div>
+  <div class="card"><h2>How sure are we?</h2><p class="sub">"Sourced" means a report says so. "Inferred" means we reasoned it out and still need to test it.</p><canvas id="cVer"></canvas></div>
+</section>
+<section class="card"><div class="tbl"><table id="tAtt"></table></div></section>
+
+<section class="cols" id="safe">
+  <div class="card safe"><h2>Before you download</h2><ul><li>Get software from the maker's official website.</li><li>Be careful if a project has lots of stars but almost no forks or watchers.</li><li>Never paste a command from a web page unless you understand it.</li></ul></div>
+  <div class="card safe r"><h2>If you already ran it</h2><ul><li>Disconnect the computer and run a full antivirus scan.</li><li>From a different, clean device, change your passwords.</li><li>Sign out of all sessions and move any crypto to a new wallet.</li></ul></div>
+  <div class="card safe b"><h2>For IT teams</h2><ul><li>Alert when a browser starts PowerShell.</li><li>Limit PowerShell for normal users and log scripts.</li><li>Block the listed websites and report fake repos to GitHub.</li></ul></div>
 </section>
 
-<section id="iocs">
-  <h2>Indicators of compromise</h2>
-  <p>Values are defanged. Rows marked TODO are placeholders to fill in after validating against a second source.</p>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Filter indicators" aria-label="Filter indicators">
-    <select id="ty" aria-label="Filter by type"><option value="">All types</option></select>
-    <button id="csv" type="button">Download CSV</button>
-  </div>
-  <div class="wrap"><table id="tIoc"></table></div>
+<section class="card" id="unknown">
+  <h2>What we don't know yet</h2>
+  <div class="note"><ul>
+    <li>These reports are only days old, so some sites may already be shut down.</li>
+    <li>It is not confirmed that the "Nox" control panel belongs to the same malware as Mops Stealer.</li>
+    <li>We have not tested a real sample, so file fingerprints and server addresses are still missing.</li>
+  </ul></div>
 </section>
 
-<section id="detect">
-  <h2>Detection and hunting</h2>
-  <p class="todo">Add Sigma, YARA and SPL/KQL queries to the <code>detections/</code> folder and link them here. A good first hunt: a browser or Explorer process spawning <code>powershell.exe</code> with a download cradle.</p>
-</section>
-
-<section id="mitigate">
-  <h2>Mitigation recommendations (draft)</h2>
-  <div class="grid">
-    <div class="box"><h3>Prevent</h3><ul class="plain"><li>Download software only from the vendor's own site.</li><li>Treat repos with many stars but no forks or watchers as suspicious.</li><li>Restrict PowerShell for standard users and log script blocks.</li><li>Train staff never to paste commands from a web page.</li></ul></div>
-    <div class="box"><h3>Detect</h3><ul class="plain"><li>Alert on browsers spawning PowerShell.</li><li>Alert on non-browser processes reading browser credential stores.</li><li>Monitor egress to the listed domains.</li></ul></div>
-    <div class="box"><h3>Respond</h3><ul class="plain"><li>If the command was run, treat the device as compromised and run a full scan.</li><li>Reset passwords from a clean device and revoke active sessions.</li><li>Report malicious repositories to GitHub.</li></ul></div>
-  </div>
-</section>
-
-<section id="gaps">
-  <h2>Analyst assessment and gaps</h2>
-  <ul class="plain">
-    <li>The reports are days old, so infrastructure may already be taken down.</li>
-    <li>It is not confirmed that the "Nox" panel payload is the same family as Mops Stealer or the earlier NOX/BOMBAY Stealer.</li>
-    <li>Sample-level behavior (hashes, C2 protocol, persistence) still needs sandbox validation.</li>
-    <li>The ATT&amp;CK rows marked unverified come from reasoning about the family, not from direct evidence.</li>
+<section class="card" id="sources">
+  <h2>Sources</h2>
+  <p class="sub">Accessed 9 December 2026.</p>
+  <ul>
+    <li><a href="https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months">Dark Reading: GitHub infostealer campaign faked legitimacy for months</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/">BleepingComputer: fake Windows apps in ClickFix attacks</a></li>
+    <li><a href="https://www.techzine.eu/news/security/146384/hackers-are-abusing-github-to-spread-info-stealers/">Techzine: hackers are abusing GitHub to spread info-stealers</a></li>
+    <li><a href="https://aviatrix.ai/threat-research-center/hugging-face-kills-3500-pages-fake-game-cheats/">Aviatrix: summary of the JFrog fake game cheats campaign</a></li>
+    <li><a href="https://technewsreel.com/cybersecurity/mops-stealer-used-3-500-github-repos-to-fake-project-legitimacy">TechNewsReel: Mops Stealer used 3,500 GitHub repos</a></li>
   </ul>
 </section>
-
-<section id="refs">
-  <h2>References</h2>
-  <ul class="plain">
-    <li>Dark Reading, "GitHub infostealer campaign faked legitimacy for months": <a href="https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months">link</a>, accessed 2026-12-09</li>
-    <li>BleepingComputer, "Hackers flood GitHub with fake Windows apps in ClickFix attacks": <a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/">link</a>, accessed 2026-12-09</li>
-    <li>Techzine, "Hackers are abusing GitHub to spread info-stealers": <a href="https://www.techzine.eu/news/security/146384/hackers-are-abusing-github-to-spread-info-stealers/">link</a>, accessed 2026-12-09</li>
-    <li>Aviatrix, summary of the JFrog Hugging Face and GitHub campaign: <a href="https://aviatrix.ai/threat-research-center/hugging-face-kills-3500-pages-fake-game-cheats/">link</a>, accessed 2026-12-09</li>
-    <li>TechNewsReel, "Mops Stealer used 3,500 GitHub repos to fake project legitimacy": <a href="https://technewsreel.com/cybersecurity/mops-stealer-used-3-500-github-repos-to-fake-project-legitimacy">link</a>, accessed 2026-12-09</li>
-    <li class="todo">Replace secondary coverage with the primary Socket, JFrog and Upstar write-ups as you find them.</li>
-  </ul>
-</section>
-<footer>Analyst: your name here. Passive, open source research only. No samples are distributed.</footer>
+<footer>Analyst: your name here. Passive, open source research only. No malware is shared on this site.</footer>
 </main>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function dots() {
-  const c = document.getElementById('dots'), x = c.getContext('2d');
-  const cols = 70, rows = 50, w = c.parentElement.clientWidth, s = w / cols;
-  const d = window.devicePixelRatio || 1;
-  c.width = w * d; c.height = s * rows * d; c.style.height = s * rows + 'px'; x.scale(d, d);
-  const a = css('--hot'), b = css('--cool'), total = cols * rows;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let n = still ? total : 0;
-  (function draw() {
-    const step = still ? total : 70;
-    for (let i = n; i < Math.min(n + step, total); i++) {
-      x.fillStyle = Math.floor(i / 10) % 2 ? a : b;
-      x.fillRect((i % cols) * s + 1, Math.floor(i / cols) * s + 1, s - 2, s - 2);
-    }
-    n += step; if (n < total) requestAnimationFrame(draw);
-  })();
-}
-
-function bar(id, labels, data, horizontal) {
-  new Chart(document.getElementById(id), { type: 'bar',
-    data: { labels, datasets: [{ data, backgroundColor: css('--cool') }] },
-    options: { indexAxis: horizontal ? 'y' : 'x', plugins: { legend: { display: false } },
-      scales: { x: { ticks: { color: css('--mute') } }, y: { ticks: { color: css('--mute'), precision: 0 }, beginAtZero: true } } } });
-}
-function donut(id, labels, data) {
-  new Chart(document.getElementById(id), { type: 'doughnut',
-    data: { labels, datasets: [{ data, backgroundColor: [css('--cool'), css('--hot'), '#e0a458', '#7a6c9c', '#8aa29e', '#9aa6bb'], borderWidth: 0 }] },
-    options: { plugins: { legend: { position: 'bottom', labels: { color: css('--mute') } } } } });
-}
-const count = (arr, f) => arr.reduce((m, o) => (m[f(o)] = (m[f(o)] || 0) + 1, m), {});
-
-(async () => {
-  try {
-    const [camp, iocs, att] = await Promise.all([j('data/campaign.json'), j('data/iocs.json'), j('data/attack.json')]);
-    dots();
-    document.getElementById('tl').innerHTML = camp.timeline.map(e => `<li><b>${esc(e.date)}</b>${esc(e.event)}<br><small>${esc(e.source)}</small></li>`).join('');
-    document.getElementById('chain').innerHTML = camp.chain.map(c => `<div><b>${esc(c.step)}</b>${esc(c.text)}</div>`).join('');
-    bar('cScale', camp.scale.map(s => s.report), camp.scale.map(s => s.github_repos), true);
-    const t = count(iocs, o => o.type); donut('cIoc', Object.keys(t), Object.values(t));
-    const tc = count(att, o => o.tactic); bar('cTac', Object.keys(tc), Object.values(tc), true);
-    const v = count(att, o => o.verified ? 'Evidence in sources' : 'Inferred, needs validation'); donut('cVer', Object.keys(v), Object.values(v));
-    document.getElementById('tAtt').innerHTML = '<tr><th>Tactic</th><th>Technique</th><th>Evidence</th><th>Status</th></tr>' +
-      att.map(a => `<tr><td>${esc(a.tactic)}</td><td><code>${esc(a.id)}</code> ${esc(a.name)}</td><td>${esc(a.evidence)}</td><td>${a.verified ? 'Sourced' : 'Inferred'}</td></tr>`).join('');
-    const sel = document.getElementById('ty');
-    Object.keys(t).forEach(k => sel.add(new Option(k, k)));
-    const q = document.getElementById('q'), tb = document.getElementById('tIoc');
-    const show = () => {
-      const f = iocs.filter(o => (!sel.value || o.type === sel.value) && JSON.stringify(o).toLowerCase().includes(q.value.toLowerCase()));
-      tb.innerHTML = '<tr><th>Type</th><th>Value</th><th>Confidence</th><th>Source</th><th>First seen</th><th>Note</th></tr>' +
-        (f.length ? f.map(o => `<tr><td>${esc(o.type)}</td><td><code>${esc(o.value)}</code></td><td class="${esc(o.confidence)}">${esc(o.confidence)}</td><td>${esc(o.source)}</td><td>${esc(o.first_seen)}</td><td>${esc(o.note)}</td></tr>`).join('') : '<tr><td colspan="6">No indicators match this filter. Clear the search box or pick All types.</td></tr>');
-    };
-    q.oninput = sel.onchange = show; show();
-    document.getElementById('csv').onclick = () => {
-      const k = ['type', 'value', 'confidence', 'source', 'first_seen', 'note'];
-      const csv = [k.join(',')].concat(iocs.map(o => k.map(c => '"' + String(o[c]).replace(/"/g, '""') + '"').join(','))).join('\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = 'iocs.csv'; a.click();
-    };
-  } catch (e) {
-    document.querySelector('header').insertAdjacentHTML('beforeend', '<p class="todo">Could not load the data files. Open this page through a web server (for example <code>python -m http.server</code>) rather than as a local file.</p>');
-  }
-})();
+// ===== EDIT YOUR DATA HERE =====
+const DATA = {
+ scale:[["Socket (Mops Stealer)",3500],["JFrog (fake game cheats)",1550],["Upstar / BleepingComputer",215]],
+ timeline:[
+  ["Jun to Sep 2026","Fake accounts are created in batches and left idle.","Socket via TechNewsReel"],
+  ["24 to 25 Nov","Most of the 3,500 fake projects are created and given fake stars and forks.","Socket via TechNewsReel"],
+  ["27 to 28 Nov","270 more GitHub accounts are created in two waves.","Techzine"],
+  ["1 Dec","GitHub confirms abuse on projects reported by a researcher.","Techzine"],
+  ["3 Dec","Related Hugging Face and GitHub fake game cheat campaign is published.","Aviatrix summary"],
+  ["7 Dec","BleepingComputer explains the ClickFix trick.","BleepingComputer"],
+  ["8 Dec","Socket's Mops Stealer research is covered by Dark Reading.","Dark Reading"]],
+ chain:[
+  ["Fake project","A GitHub project copies a popular Windows app and has inflated stars."],
+  ["Download page","The download button leads to a web page hosted on github.io."],
+  ["Paste a command","The page tells you to copy and paste a command. This is the only step that needs you."],
+  ["Hidden download","The command fetches a script from file-installer[.]cc, which installs the stealer."],
+  ["Data stolen","The stealer sends your saved logins to the attacker's control panel."]],
+ iocs:[
+  ["Website address","file-installer[.]cc","Fairly sure","BleepingComputer, 7 Dec"],
+  ["Website address","windows-installer[.]pro","Needs checking","Upstar via We Fix PC (text was garbled)"],
+  ["Link pattern","hxxps://<user>[.]github[.]io/<app-name>/","Fairly sure","BleepingComputer, 7 Dec"],
+  ["File name clue","Nexxus System Utilities","Fairly sure","BleepingComputer, 7 Dec"],
+  ["Attacker control panel","Nox (Russian-language panel)","Needs checking","BleepingComputer, 7 Dec"],
+  ["Command","powershell ... (the pasted ClickFix command)","Fairly sure","BleepingComputer, 7 Dec"],
+  ["File fingerprint (hash)","TODO: add from MalwareBazaar or VirusTotal","Needs checking","TODO"],
+  ["Server address","TODO: add C2 IP, written with [.]","Needs checking","TODO"]],
+ attack:[
+  ["Setting up","T1583.006","Uses web services (GitHub) to host lures","Sourced"],
+  ["Setting up","T1608.001","Uploads malware to hosting","Inferred"],
+  ["Running code","T1204.004","Tricks you into pasting a command (ClickFix)","Sourced"],
+  ["Running code","T1059.001","Runs PowerShell to download the stealer","Sourced"],
+  ["Stealing logins","T1555.003","Takes passwords saved in browsers","Sourced"],
+  ["Stealing logins","T1539","Steals login session cookies","Inferred"],
+  ["Collecting","T1005","Grabs wallets and account data from the PC","Inferred"],
+  ["Contacting attacker","T1071.001","Talks to the control panel over the web","Inferred"],
+  ["Sending data out","T1041","Sends stolen data to the control panel","Inferred"]]
+};
+// ================================
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill=c=>`<span class="pill ${c=='Confirmed'?'p-h':c=='Fairly sure'?'p-m':'p-l'}">${esc(c)}</span>`;
+const count=(a,i)=>a.reduce((m,r)=>(m[r[i]]=(m[r[i]]||0)+1,m),{});
+const pal=['#0284c7','#e11d48','#f59e0b','#8b5cf6','#14b8a6','#94a3b8'];
+document.getElementById('chain').innerHTML=DATA.chain.map((c,i)=>`<li><i>${i+1}</i><div><b>${esc(c[0])}</b><br>${esc(c[1])}</div></li>`).join('');
+document.getElementById('tl').innerHTML=DATA.timeline.map(e=>`<li><b>${esc(e[0])}</b>${esc(e[1])}<small>Source: ${esc(e[2])}</small></li>`).join('');
+document.getElementById('tAtt').innerHTML='<tr><th>Stage</th><th>Technique ID</th><th>What happens</th><th>Status</th></tr>'+DATA.attack.map(a=>`<tr><td>${esc(a[0])}</td><td><code>${esc(a[1])}</code></td><td>${esc(a[2])}</td><td>${pill(a[3]=='Sourced'?'Confirmed':'Needs checking').replace('Confirmed','Sourced').replace('Needs checking','Inferred')}</td></tr>`).join('');
+const tb=document.getElementById('tIoc'),q=document.getElementById('q');
+function show(){const f=DATA.iocs.filter(r=>r.join(' ').toLowerCase().includes(q.value.toLowerCase()));
+ tb.innerHTML='<tr><th>What it is</th><th>Clue</th><th>How sure</th><th>Where we read it</th></tr>'+(f.length?f.map(r=>`<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td>${pill(r[2])}</td><td>${esc(r[3])}</td></tr>`).join(''):'<tr><td colspan="4">Nothing matches your search. Clear the box to see everything.</td></tr>');}
+q.oninput=show;show();
+document.getElementById('csv').onclick=()=>{const rows=[['type','value','confidence','source']].concat(DATA.iocs);
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='iocs.csv';a.click();};
+if(window.Chart){
+ Chart.defaults.font.family='Blinker,sans-serif';
+ new Chart(cScale,{type:'bar',data:{labels:DATA.scale.map(s=>s[0]),datasets:[{data:DATA.scale.map(s=>s[1]),backgroundColor:'#7dd3fc',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#cbd5e1'},grid:{color:'#2f4d73'}},y:{ticks:{color:'#fff'},grid:{display:false}}}}});
+ const t=count(DATA.iocs,0);
+ new Chart(cIoc,{type:'doughnut',data:{labels:Object.keys(t),datasets:[{data:Object.values(t),backgroundColor:pal,borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+ const k=count(DATA.attack,0);
+ new Chart(cTac,{type:'bar',data:{labels:Object.keys(k),datasets:[{data:Object.values(k),backgroundColor:'#0284c7',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{precision:0}}}}});
+ const v=count(DATA.attack,3);
+ new Chart(cVer,{type:'doughnut',data:{labels:Object.keys(v),datasets:[{data:Object.values(v),backgroundColor:['#16a34a','#f59e0b'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+}else{document.querySelectorAll('canvas').forEach(c=>c.insertAdjacentHTML('afterend','<p class="note">Charts need an internet connection to load.</p>'));}
 </script>
 </body>
 </html>
